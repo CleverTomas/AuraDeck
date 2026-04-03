@@ -1,0 +1,274 @@
+:root {
+    --chassis-color: #F5F5F5;
+    --accent-color: #f06262; /* Default label color */
+    --platter-color: #d1d1d1;
+    --vinyl-color: #1a1a1a;
+    --tonearm-color: #a0a0a0;
+    --control-color: #c0c0c0;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.turntable-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.turntable {
+    width: 600px;
+    height: 450px;
+    background-color: var(--chassis-color);
+    border-radius: 15px;
+    box-shadow: 0 20px 40px var(--shadow-color);
+    position: relative;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Platter and Vinyl */
+.platter {
+    width: 380px;
+    height: 380px;
+    background-color: var(--platter-color);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    left: -40px; /* Offset for tonearm space */
+}
+
+.vinyl {
+    width: 360px;
+    height: 360px;
+    background-color: var(--vinyl-color);
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s ease-in-out;
+}
+
+.vinyl-grooves {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle,
+        rgba(0,0,0,0) 0px,
+        rgba(0,0,0,0) 2px,
+        rgba(255,255,255,0.05) 3px,
+        rgba(0,0,0,0) 4px
+    );
+}
+
+.label {
+    width: 120px;
+    height: 120px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.05s ease-out, background-color 0.5s ease;
+    border: 2px solid rgba(0,0,0,0.1);
+}
+
+.spindle {
+    width: 10px;
+    height: 10px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 3;
+    box-shadow: 0 0 2px rgba(0,0,0,0.5);
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.playing .vinyl {
+    animation: spin 1.8s linear infinite;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 15px var(--accent-color);
+}
+
+/* Tonearm */
+.tonearm-base {
+    position: absolute;
+    right: 80px;
+    top: 50px;
+    width: 100px;
+    height: 100px;
+    background-color: #222;
+    border-radius: 50%;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.tonearm-base::before {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: #444;
+    border-radius: 50%;
+    top: 30px;
+    left: 30px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+}
+
+.tonearm {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 12px;
+    height: 250px;
+    transform-origin: top center;
+    transform: rotate(-15deg);
+    transition: transform 1s ease-in-out;
+    z-index: 6;
+}
+
+.arm-part-1 {
+    width: 100%;
+    height: 180px;
+    background-color: var(--tonearm-color);
+    border-radius: 6px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+}
+
+.arm-part-2 {
+    width: 100%;
+    height: 80px;
+    background-color: var(--tonearm-color);
+    transform: translateY(-5px) rotate(25deg);
+    transform-origin: top center;
+    border-radius: 6px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+}
+
+.headshell {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    width: 30px;
+    height: 50px;
+    background-color: #333;
+    border-radius: 5px;
+    transform: rotate(0deg);
+}
+
+.needle {
+    width: 2px;
+    height: 15px;
+    background-color: #999;
+    position: absolute;
+    bottom: -10px;
+    left: 14px;
+}
+
+.playing .tonearm {
+    transform: rotate(20deg);
+}
+
+/* UI Controls on Chassis */
+.power-button {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--control-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.5);
+    cursor: pointer;
+}
+
+.power-button.active {
+    box-shadow: inset 0 4px 6px rgba(0,0,0,0.3);
+    background-color: #eee;
+}
+
+.knob {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--control-color);
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.knob-indicator {
+    width: 6px;
+    height: 6px;
+    background-color: #555;
+    border-radius: 50%;
+    position: absolute;
+    top: 10px;
+}
+
+.pitch-slider-container {
+    position: absolute;
+    right: 30px;
+    bottom: 30px;
+    width: 50px;
+    height: 180px;
+    background-color: #bbb;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+.pitch-track {
+    width: 8px;
+    height: 100%;
+    background-color: #333;
+    border-radius: 4px;
+    position: relative;
+}
+
+.pitch-handle {
+    width: 30px;
+    height: 30px;
+    background-color: var(--control-color);
+    border-radius: 4px;
+    position: absolute;
+    left: -11px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.controls {
+    text-align: center;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+}

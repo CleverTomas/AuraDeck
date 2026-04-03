@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tocadiscos Interactivo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="turntable-container">
+        <div class="turntable">
+            <!-- Botón de encendido -->
+            <div class="power-button" id="powerBtn"></div>
+
+            <!-- Plato y Vinilo -->
+            <div class="platter">
+                <div class="vinyl" id="vinyl">
+                    <div class="vinyl-grooves"></div>
+                    <div class="label" id="albumLabel"></div>
+                    <div class="spindle"></div>
+                </div>
+            </div>
+
+            <!-- Brazo -->
+            <div class="tonearm-base">
+                <div class="tonearm" id="tonearm">
+                    <div class="arm-part-1"></div>
+                    <div class="arm-part-2"></div>
+                    <div class="headshell">
+                        <div class="needle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles inferiores -->
+            <div class="knob" id="volumeKnob">
+                <div class="knob-indicator"></div>
+            </div>
+
+            <!-- Deslizador de Pitch -->
+            <div class="pitch-slider-container">
+                <div class="pitch-track">
+                    <div class="pitch-handle" id="pitchHandle"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="playPauseBtn">Play</button>
+            <input type="file" id="audioUpload" accept="audio/*,image/*" multiple>
+            <p>Sube una canción y su portada para empezar</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
